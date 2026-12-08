@@ -1,33 +1,27 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
+\sysucseset{
+  college = {计算机学院},
+  projname = {计算机网络实验},
+  title = {网络编程},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {谢逸},
+  startdate = {2025年10月1日},
+  enddate = {2025年10月10日},
+  labroom = {实验D402}
+}
+
 % \usepackage{listings-rust}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames,table,xcdraw]{xcolor}
 \usepackage{adjustbox}
 \usepackage{subcaption}
-\usepackage{amsmath}
-\usepackage{amssymb}
 \usepackage[many]{tcolorbox}
 % \newfontfamily{\enfont}{Arial}  % 定义英文字体
-\usepackage{enumitem}
 \usepackage{xeCJK}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{inconsolata} % 使用更美观的等宽字体 Inconsolata
-\usepackage{multirow} % 用于表格中的多行合并
 \usepackage{tikz} % 添加 TikZ 宏包用于绘制流程图
 \usetikzlibrary{positioning} % 添加定位库以支持 'of' 语法
 
@@ -60,7 +54,6 @@
     leftmargin=*
 }
 
-
 % 定义可分页的引用环境
 \newtcolorbox[auto counter]{myquote}[1][]{
     % breakable,                     % 允许跨页分断
@@ -80,36 +73,16 @@
 }
 
 %\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{计算机网络实验|实验二}
-\newcommand{\reporttitle}{网络编程}
-\newcommand{\groupno}{第一组}
-\newcommand{\authorname}{欧阳易芃、马福泉、刘昊、彭怡萱}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{谢逸}
-\newcommand{\startdate}{2025年10月1日}
-\newcommand{\labenddate}{2025年10月10日}
-\newcommand{\labroom}{实验D402}
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
 
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu \authorname} % 右侧页眉显示作者姓名
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % 设置文档背景颜色
 \definecolor{mybgcolor}{RGB}{0, 0, 0} % 定义背景颜色
 \definecolor{NavyBlue}{RGB}{0,0,128} % 添加颜色定义
-
-
 
 % 全局设置lstlisting的样式
 \lstset{
@@ -143,41 +116,15 @@
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
 
 % 封面
-\begin{titlepage}
-    \centering
-    
-    \includegraphics[width=10cm]{img/SYSULogo.png}
 
-    \vspace{1em}
-    %{\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{小组编号}:\underline{\makebox[15em][c]{\kaishu \groupno}}\\[1em]
-    \makebox[5em][s]{组员姓名}:\underline{\makebox[15em][c]{\kaishu 欧阳易芃、马福泉}}\\[0.5em]
-    \makebox[5em][s]{} \underline{\makebox[15em][c]{\kaishu 刘昊、彭怡萱}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-\newpage
 
 \section{实验概述}
 
@@ -223,11 +170,6 @@
     \item 注意实验时简述实验思路
     \item 引起UDP数据包丢失的原因有哪些?如何解决？
 \end{itemize}
-
-
-
-
-\newpage
 
 \section{实验步骤与结果}
 
@@ -620,7 +562,6 @@ gcc -fdiagnostics-color=always -g C:\Users\18044\Desktop\down\sender.c -o C:\Use
 \noindent\textbf{Step2}:先提前打开receiver端的接收程序，再打开sender端的发送程序，进行数据的发送与接收。
 注意：由于丢包时间设置的是\textbf{5s}，所以需提前打开receriver端的接收程序，避免因等待时间过长而丢包。
 
-\vspace{1em}
 \noindent\textbf{Step3}:等待数据传输完成后，停止抓包，并保存抓包结果。
 
 \subsection{实验结果}
@@ -695,9 +636,6 @@ gcc -fdiagnostics-color=always -g C:\Users\18044\Desktop\down\sender.c -o C:\Use
 \noindent\textbf{实验结果总结：}
 
 本次实验通过在 sender 和 receiver 两台主机上分别使用 Wireshark 抓包，成功验证了数据包的发送与接收过程。实验结果显示，发送端成功发送了 100 个数据包，接收端也全部正确接收，未出现丢包现象。抓包结果进一步证明了数据包的源 IP、目的 IP 及端口号均与实验设置一致，数据传输过程稳定可靠，达到了预期实验目标。这说明本次网络通信程序设计正确，数据传输过程中的各项参数设置合理，能够满足实际应用需求。
-
-
-\newpage
 
 \section{实验思考题}
 
@@ -1312,6 +1250,5 @@ gcc -o extend.exe extend.c -lws2_32
     \bibitem{ref3}CSDN博客. (2023). socket技术详解. \url{https://blog.csdn.net/fuhanghang/article/details/114528098}
 
 \end{thebibliography}
-
 
 \end{document}

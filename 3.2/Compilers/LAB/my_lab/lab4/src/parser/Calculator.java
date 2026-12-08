@@ -14,7 +14,7 @@ import exceptions.*;
  * 内部通过 {@link Scanner} 进行词法分析，再通过 {@link Parser}（算符优先分析器）
  * 进行语法分析和语义求值。
  *
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  **/
 public class Calculator

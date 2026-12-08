@@ -5,7 +5,7 @@ package agenda.exception;
  * 
  * <p>当尝试创建的会议与现有会议存在时间重叠时抛出此异常。</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03-01
  */

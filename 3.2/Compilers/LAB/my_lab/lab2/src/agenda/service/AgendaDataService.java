@@ -16,7 +16,7 @@ import java.util.List;
  * - 私有构造函数
  * - 公有静态获取方法（线程安全）</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03-01
  */

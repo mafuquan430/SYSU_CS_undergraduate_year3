@@ -4,7 +4,7 @@
  * 子类包括类型不兼容（{@link TypeMismatchedException}）
  * 以及除零错误（{@link DividedByZeroException}）。
  *
- * @author 马福泉
+ * @author （已隐去）
  * @date 2026年5月10日
  * @version 1.0
  */

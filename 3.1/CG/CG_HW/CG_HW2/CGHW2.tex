@@ -1,50 +1,28 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{xcolor}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames]{xcolor}
-\usepackage{amsmath}
+\sysucseset{
+  college = {计算机学院},
+  projname = {计算机图形学},
+  title = {三角形光栅化与着色算法实验},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {陶钧},
+  startdate = {2025年11月25日},
+  enddate = {2025年12月2日},
+  labroom = {B402}
+}
+
 \usepackage{multimedia}  % 添加多媒体支持
 \usepackage{qrcode}      % 添加二维码支持(可选)
 \usepackage[most]{tcolorbox}  % 添加彩色框支持
 %\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{计算机图形学|作业二}
-\newcommand{\reporttitle}{三角形光栅化与着色算法实验}
-\newcommand{\stuno}{23336179}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{陶钧}
-\newcommand{\startdate}{2025年11月25日}
-\newcommand{\labenddate}{2025年12月2日}
-\newcommand{\labroom}{B402}
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
 
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu \authorname} % 右侧页眉显示作者姓名
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % 设置文档背景颜色
 \definecolor{mybgcolor}{RGB}{0, 0, 0} % 定义背景颜色
@@ -68,43 +46,13 @@
 
 \begin{document}
 
+\makecover
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    
 
-    \includegraphics[width=10cm]{img/SYSULogo.png}
-
-    \vspace{1em}
-    %{\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    
-
-    
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-\newpage
 
 % 实验报告正文开始
 
@@ -161,7 +109,7 @@ renderTimeMs = (float)((endTime - startTime) * 1000.0);  // 渲染时间（ms）
 
 \textbf{前期准备：}
 基于作业1已配置好的GLFW+ImGUI环境，在项目根目录下新建 \texttt{include} 文件夹，并将解压后的 \texttt{glm} 文件夹放入其中。目录结构如下：
-\begin{verbatim}
+\begin{lstlisting}
 项目文件夹/
   |-- CMakeLists.txt
   |-- main.cpp
@@ -169,7 +117,7 @@ renderTimeMs = (float)((endTime - startTime) * 1000.0);  // 渲染时间（ms）
        +-- glm/
             |-- glm.hpp
             +-- ...
-\end{verbatim}
+\end{lstlisting}
 
 \textbf{修改CMakeLists.txt：}
 在原有的 \texttt{CMakeLists.txt} 中，找到 \texttt{target\_include\_directories} 部分，添加 \texttt{include} 目录的引用：
@@ -537,6 +485,5 @@ double frameTime = (endTime - startTime) * 1000.0;
     \item \textbf{着色频率的重要性}：Gouraud 着色虽然计算效率极高，但其线性插值的特性导致了高光丢失等严重的视觉伪影。Phong 和 Blinn-Phong 通过逐片元计算法线和光照，虽然牺牲了部分性能，但换来了真实细腻的高光效果。质量与效率不可兼得，我们需要权衡。
     \item \textbf{数学基础的应用}：在实现光照模型时，应用了向量点积（计算夹角余弦）、叉积（计算面法线）、归一化等线性代数知识，理解了半程向量 $\vec{H}$ 对镜面反射计算的优化原理，可见数学知识在图形学中的重要性，本人相关方面仍需提高。
 \end{itemize}
-
 
 \end{document}

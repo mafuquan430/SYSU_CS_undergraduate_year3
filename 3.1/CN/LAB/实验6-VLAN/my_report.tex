@@ -1,27 +1,24 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{booktabs}
-\usepackage{color}
-\usepackage{indentfirst}
-\setlength{\parindent}{2em}
-\usepackage{zhnumber}
+\sysucseset{
+  college = {计算机学院},
+  projname = {计算机网络实验},
+  title = {VLAN个人心得体会},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {谢逸},
+  startdate = {2025年11月8日},
+  enddate = {2025年11月22日},
+  labroom = {实验D402}
+}
+
 \usepackage{adjustbox}
 \usepackage{subcaption}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{enumitem}
 \usepackage{lmodern}
 \usepackage{inconsolata}
-\usepackage{multirow}
 \usepackage{tikz}
 \usetikzlibrary{positioning}
-\usepackage{fancyhdr}
-\usepackage{hyperref}
 
 % 配置lstlisting支持中文
 \lstset{
@@ -50,57 +47,13 @@
              {】}{{\textcolor{green!50!black}{】}}}{1}
 }
 
-\newcommand{\projname}{计算机网络实验|实验六}
-\newcommand{\reporttitle}{VLAN个人心得体会}
-\newcommand{\groupno}{第一组}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{谢逸}
-\newcommand{\startdate}{2025年11月8日}
-\newcommand{\labenddate}{2025年11月22日}
-\newcommand{\labroom}{实验D402}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\kaishu \projname}
-\fancyhead[C]{\kaishu \reporttitle}
-\fancyhead[R]{\kaishu \authorname}
-\fancyfoot[C]{第 \thepage 页}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-
 \begin{document}
 
+\makecover
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    \includegraphics[width=10cm]{img/SYSULogo.png}
-    \vspace{1em}
-    % 修改为换行并居中
-    \par
-    {\Large \kaishu
-        \par
-        \projname
-        \par
-    }
-    \vspace{3em}
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu 马福泉}}\\[1em]
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu 23336179}}\\[1em]
-    \makebox[5em][s]{小组编号}:\underline{\makebox[15em][c]{\kaishu \groupno}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-    \vspace*{\fill}
-\end{titlepage}
+
 
 \section{承担的工作}
 在本次VLAN跨交换机实现实验中，我主要承担了以下工作：
@@ -238,4 +191,5 @@
 \end{itemize}
 
 总的来说，本次VLAN实验让我从理论走向实践，不仅掌握了具体的技术技能，更重要的是培养了系统性的网络思维和解决问题的能力。这为我后续的专业学习奠定了坚实的基础。
+
 \end{document}

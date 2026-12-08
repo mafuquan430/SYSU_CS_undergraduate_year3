@@ -6,7 +6,7 @@ package agenda.exception;
  * <p>当尝试删除或查询一个不存在的会议时抛出此异常。
  * 该异常由业务逻辑层在会议查询失败时抛出。</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03-01
  */

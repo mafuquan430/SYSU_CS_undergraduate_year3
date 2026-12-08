@@ -13,7 +13,7 @@ import agenda.service.UserService;
  * - 调用 UserService 处理业务逻辑
  * - 捕获异常并格式化输出</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03-01
  */

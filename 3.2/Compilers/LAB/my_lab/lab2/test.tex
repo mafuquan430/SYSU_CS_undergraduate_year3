@@ -1,41 +1,21 @@
-\documentclass[a4paper]{article}
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{xcolor}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames]{xcolor}
-\usepackage{amsmath}
+\documentclass{sysucseexp}
+
+\sysucseset{
+  college = {计算机学院},
+  projname = {议程管理系统Agenda},
+  title = {实验2-测试报告},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {李文军},
+  startdate = {2026年3月},
+  enddate = {2026年4月},
+  labroom = {B201}
+}
 
 % ===== 个人信息与实验信息配置 =====
-\newcommand{\projname}{议程管理系统Agenda}
-\newcommand{\reporttitle}{实验2-测试报告}
-\newcommand{\stuno}{23336179}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{李文军}
-\newcommand{\startdate}{2026年3月}
-\newcommand{\labenddate}{2026年4月}
-\newcommand{\labroom}{B201}
 
 % ===== 页眉页脚设置 =====
-\pagestyle{fancy} 
-\fancyhf{}      
-\fancyhead[L]{\kaishu \projname}      
-\fancyhead[C]{\kaishu \reporttitle}    
-\fancyhead[R]{\kaishu \authorname} 
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} 
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % ===== 代码高亮配置 (适应 Java) =====
 \definecolor{NavyBlue}{RGB}{0,0,128}
@@ -57,39 +37,15 @@
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % ==================== 封面 ====================
-\begin{titlepage}
-    \centering
-    
-    % 若没有校徽图片，可将下面这行注释掉
-    \includegraphics[width=10cm]{img/SYSULogo.png}
 
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    {\fontsize{36pt}{40pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace{2em}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{指导教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % ==================== 目录 ====================
-\tableofcontents
-\newpage
 
 % ==================== 正文 ====================
 

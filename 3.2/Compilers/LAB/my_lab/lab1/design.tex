@@ -1,41 +1,21 @@
-\documentclass[a4paper]{article}
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{xcolor}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames]{xcolor}
-\usepackage{amsmath}
+\documentclass{sysucseexp}
+
+\sysucseset{
+  college = {计算机学院},
+  projname = {PersonalTax},
+  title = {面向对象程序设计文档},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {李文军},
+  startdate = {2026年3月},
+  enddate = {2026年3月},
+  labroom = {B201}
+}
 
 % ===== 个人信息与实验信息配置 =====
-\newcommand{\projname}{PersonalTax}
-\newcommand{\reporttitle}{面向对象程序设计文档}
-\newcommand{\stuno}{23336179}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{李文军}
-\newcommand{\startdate}{2026年3月}
-\newcommand{\labenddate}{2026年3月}
-\newcommand{\labroom}{B201}
 
 % ===== 页眉页脚设置 =====
-\pagestyle{fancy} 
-\fancyhf{}      
-\fancyhead[L]{\kaishu \projname}      
-\fancyhead[C]{\kaishu \reporttitle}    
-\fancyhead[R]{\kaishu \authorname} 
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} 
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % ===== 代码高亮配置 (适应 Java) =====
 \definecolor{NavyBlue}{RGB}{0,0,128}
@@ -57,39 +37,13 @@
 
 \begin{document}
 
+\makecover
+\pagestyle{main}
+
 % ==================== 封面 ====================
-\begin{titlepage}
-    \centering
-    
-    % 若没有校徽图片，可将下面这行注释掉
-    \includegraphics[width=10cm]{img/SYSULogo.png}
 
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    {\fontsize{36pt}{40pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace{2em}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{指导教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % ==================== 目录 ====================
-\tableofcontents
-\newpage
 
 % ==================== 正文 ====================
 
@@ -110,7 +64,7 @@
 
 \subsection{实验结构说明}
 本实验的项目目录结构进行了明确的模块化划分，将源代码、说明文档、自动化脚本与测试用例进行了解耦。具体的物理目录结构如下：
-\begin{verbatim}
+\begin{lstlisting}
 学号姓名/ (根文件夹)
 │
 ├── src/                # 存放所有 .java 源代码文件
@@ -129,7 +83,7 @@
 │
 ├── design.pdf          # 面向对象设计文档 (包含 UML 类图等)
 └── readme.txt          # 个人信息及实验体会
-\end{verbatim}
+\end{lstlisting}
 
 \subsection{架构图设计}
 在宏观上采用了清晰的三层架构设计，系统包图与组件之间的单向依赖关系如图 \ref{fig:architecture} 所示。
@@ -248,6 +202,5 @@ public double calculate(double totalIncome) {
     \item \textbf{测试用例库}：在 \texttt{test\_cases} 目录下，设计了包含普通收入用例、临界点边界值用例（如收入恰好等于起征点）、极高收入用例以及非法输入用例的结构化测试集。
     \item \textbf{批处理脚本集成}：编写了 \texttt{regression\_test.bat} 脚本。当调整了起征点逻辑或新增税率后，一键运行该脚本，即可通过 I/O 重定向将测试集的数据批量输入程序，并将结果汇总至 \texttt{test\_report.log} 中。。
 \end{enumerate}
-
 
 \end{document}

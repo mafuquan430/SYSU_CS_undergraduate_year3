@@ -23,7 +23,7 @@ import java.text.DecimalFormat;
  * 计算逻辑通过 {@link parser.Calculator} 完成，异常信息会直接显示在输出框中。
  * </p>
  *
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  */
 public class MainWindow extends JFrame

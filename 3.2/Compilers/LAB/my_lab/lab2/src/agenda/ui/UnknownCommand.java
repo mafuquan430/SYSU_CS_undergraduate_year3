@@ -7,7 +7,7 @@ package agenda.ui;
  * 
  * <p>架构位置：表示层（Presentation Tier）</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03-01
  */

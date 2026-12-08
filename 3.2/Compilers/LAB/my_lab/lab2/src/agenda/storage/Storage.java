@@ -23,7 +23,7 @@ import java.util.List;
  * - 不依赖任何上层（Service 层、UI 层）
  * - 仅被 Service 层调用</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03-01
  */

@@ -1,36 +1,31 @@
+\documentclass{sysucseexp}
+
+\sysucseset{
+  college = {计算机学院},
+  projname = {计算机网络实验},
+  title = {静态路由},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {谢逸},
+  startdate = {2025年10月20日},
+  enddate = {2025年10月25日},
+  labroom = {实验D402}
+}
+
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
 % ...existing code...
-\documentclass[a4paper]{article}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
 % \usepackage{listings-rust}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames,table,xcdraw]{xcolor}
 \usepackage{adjustbox}
 \usepackage{subcaption}
-\usepackage{amsmath}
-\usepackage{amssymb}
 \usepackage[many]{tcolorbox}
 % \newfontfamily{\enfont}{Arial}  % 定义英文字体
-\usepackage{enumitem}
 \usepackage{xeCJK}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{inconsolata} % 使用更美观的等宽字体 Inconsolata
-\usepackage{multirow} % 用于表格中的多行合并
 \usepackage{tikz} % 添加 TikZ 宏包用于绘制流程图
 \usetikzlibrary{positioning} % 添加定位库以支持 'of' 语法
 \usepackage{array} % 提供 >{...} 列类型支持（修复表格中 \arraybackslash 的用法）
@@ -64,7 +59,6 @@
     leftmargin=*
 }
 
-
 % 定义可分页的引用环境
 \newtcolorbox[auto counter]{myquote}[1][]{
     % breakable,                     % 允许跨页分断
@@ -84,36 +78,16 @@
 }
 
 %\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{计算机网络实验|实验二}
-\newcommand{\reporttitle}{静态路由}
-\newcommand{\groupno}{第一组}
-\newcommand{\authorname}{欧阳易芃、马福泉、刘昊、彭怡萱}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{谢逸}
-\newcommand{\startdate}{2025年10月20日}
-\newcommand{\labenddate}{2025年10月25日}
-\newcommand{\labroom}{实验D402}
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
 
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu \authorname} % 右侧页眉显示作者姓名
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % 设置文档背景颜色
 \definecolor{mybgcolor}{RGB}{0, 0, 0} % 定义背景颜色
 \definecolor{NavyBlue}{RGB}{0,0,128} % 添加颜色定义
-
-
 
 % 全局设置lstlisting的样式
 \lstset{
@@ -147,41 +121,15 @@
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
 
 % 封面
-\begin{titlepage}
-    \centering
-    
-    \includegraphics[width=10cm]{img/SYSULogo.png}
 
-    \vspace{1em}
-    %{\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{小组编号}:\underline{\makebox[15em][c]{\kaishu \groupno}}\\[1em]
-    \makebox[5em][s]{组员姓名}:\underline{\makebox[15em][c]{\kaishu 欧阳易芃、马福泉}}\\[0.5em]
-    \makebox[5em][s]{} \underline{\makebox[15em][c]{\kaishu 刘昊、彭怡萱}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-\newpage
 
 \section{实验概述}
 
@@ -391,8 +339,6 @@
     \caption{检查连接}
 \end{figure}
 
-
-\vspace{1em}
 \subsection{【步骤三】配置路由器接口地址并开启接口}
 
 根据实验要求，我们要分别在R1和R2上配置静态路由，使PC1和PC2能够互连互通。具体命令如下：
@@ -570,7 +516,7 @@ Enter system view, return user view with Ctrl+Z.
 \begin{itemize}
     \item 命令：[R2] ip route-static 192.168.1.0 24 192.168.2.1
 \end{itemize}
-\vspace{2em}
+
 \noindent \textbf{静态路由的基本语法如下：}
 
 ip route-static <目标网段IP地址> <子网掩码> <下一跳地址>
@@ -604,8 +550,6 @@ ip route-static <目标网段IP地址> <子网掩码> <下一跳地址>
         \item <下一跳地址>：192.168.2.1 （R1 的接口），表示数据包需要发送到的下一个路由器接口的 IP 地址。
     \end{itemize}
 \end{itemize}   
-
-\vspace{1em}
 
 \subsection{【步骤五】验证测试}
 \subsubsection{查看路由表}
@@ -659,12 +603,12 @@ ip route-static <目标网段IP地址> <子网掩码> <下一跳地址>
 \end{itemize}
 
 下面给出实验指导中 R1 的关键输出部分：
-\begin{verbatim}
+\begin{lstlisting}
 Destination/Mask   Proto   Pre Cost Flags NextHop        Interface
 192.168.1.0/24     Direct  0   0    D     192.168.1.1   Ethernet0/0/1
 192.168.2.0/24     Direct  0   0    D     192.168.2.1   Ethernet0/0/2
 192.168.3.0/24     Static  60  0    RD    192.168.2.2   Ethernet0/0/2
-\end{verbatim}
+\end{lstlisting}
 
 其中前两条（192.168.1.0/24 与 192.168.2.0/24）为本路由器的直连网络，由接口配置自动产生；第三条（192.168.3.0/24）为本次实验手动添加的静态路由，下一跳为 192.168.2.2（即 R2 在互联网段上的接口）。R2 上也应有对应的回程静态路由（将 192.168.1.0/24 指向 192.168.2.1）。
 
@@ -817,6 +761,5 @@ Destination/Mask   Proto   Pre Cost Flags NextHop        Interface
     
 
 \end{thebibliography}
-
 
 \end{document}

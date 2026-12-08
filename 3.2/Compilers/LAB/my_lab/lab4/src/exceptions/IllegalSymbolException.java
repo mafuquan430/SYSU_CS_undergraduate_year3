@@ -4,7 +4,7 @@
  * ExprEval 仅支持有限的符号集；任何不在合法字符集中的字符
  * （如 {@code @}、{@code #}、{@code $} 等）都将触发此异常。
  *
- * @author 马福泉
+ * @author （已隐去）
  * @date 2026年5月10日
  * @version 1.0
  */

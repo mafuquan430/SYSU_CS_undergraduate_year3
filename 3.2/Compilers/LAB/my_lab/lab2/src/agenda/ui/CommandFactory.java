@@ -11,7 +11,7 @@ package agenda.ui;
  * - 客户端通过工厂获取对象，无需直接创建
  * - 便于添加新的命令类型</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03-01
  */

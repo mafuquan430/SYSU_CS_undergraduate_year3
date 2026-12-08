@@ -18,7 +18,7 @@ import agenda.storage.Storage;
  * - 不包含任何 UI 交互逻辑（无 System.out.println 或 Scanner）
  * - 通过抛出自定义异常向上传递业务校验失败</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03-01
  */

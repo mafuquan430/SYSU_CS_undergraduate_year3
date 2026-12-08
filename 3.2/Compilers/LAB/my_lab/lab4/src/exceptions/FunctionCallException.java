@@ -7,7 +7,7 @@
  *   <li>参数数量过少（如 {@code min(2.5)}）</li>
  * </ul>
  *
- * @author 马福泉
+ * @author （已隐去）
  * @date 2026年5月10日
  * @version 1.0
  */

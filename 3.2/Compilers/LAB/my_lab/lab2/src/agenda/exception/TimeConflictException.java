@@ -9,7 +9,7 @@ package agenda.exception;
  * <p>时间冲突检测算法：两个时间段 [s1, e1] 和 [s2, e2] 存在重叠的条件是：
  * s1 &lt; e2 且 s2 &lt; e1</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03-01
  */

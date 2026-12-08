@@ -8,7 +8,7 @@
  *   <li>{@link SemanticException}  —— 语义分析阶段异常</li>
  * </ul>
  *
- * @author 马福泉
+ * @author （已隐去）
  * @date 2026年5月10日
  * @version 1.0
  */

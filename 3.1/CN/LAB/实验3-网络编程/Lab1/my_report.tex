@@ -1,27 +1,24 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{booktabs}
-\usepackage{color}
-\usepackage{indentfirst}
-\setlength{\parindent}{2em}
-\usepackage{zhnumber}
+\sysucseset{
+  college = {计算机学院},
+  projname = {计算机网络实验},
+  title = {网络编程个人心得体会},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {谢逸},
+  startdate = {2025年10月1日},
+  enddate = {2025年10月10日},
+  labroom = {实验D402}
+}
+
 \usepackage{adjustbox}
 \usepackage{subcaption}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{enumitem}
 \usepackage{lmodern}
 \usepackage{inconsolata}
-\usepackage{multirow}
 \usepackage{tikz}
 \usetikzlibrary{positioning}
-\usepackage{fancyhdr}
-\usepackage{hyperref}
 
 % 配置lstlisting支持中文
 \lstset{
@@ -50,57 +47,13 @@
              {】}{{\textcolor{green!50!black}{】}}}{1}
 }
 
-\newcommand{\projname}{计算机网络实验|实验二}
-\newcommand{\reporttitle}{网络编程个人心得体会}
-\newcommand{\groupno}{第一组}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{谢逸}
-\newcommand{\startdate}{2025年10月1日}
-\newcommand{\labenddate}{2025年10月10日}
-\newcommand{\labroom}{实验D402}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\kaishu \projname}
-\fancyhead[C]{\kaishu \reporttitle}
-\fancyhead[R]{\kaishu \authorname}
-\fancyfoot[C]{第 \thepage 页}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-
 \begin{document}
 
+\makecover
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    \includegraphics[width=10cm]{img/SYSULogo.png}
-    \vspace{1em}
-    % 修改为换行并居中
-    \par
-    {\Large \kaishu
-        \par
-        \projname
-        \par
-    }
-    \vspace{3em}
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu 马福泉}}\\[1em]
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu 23336179}}\\[1em]
-    \makebox[5em][s]{小组编号}:\underline{\makebox[15em][c]{\kaishu \groupno}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-    \vspace*{\fill}
-\end{titlepage}
+
 
 \section{承担的工作}
 
@@ -132,17 +85,17 @@
 \begin{itemize}
     \item \textbf{消息广播机制：}最初广播消息时，部分客户端无法收到消息。经过调试，发现是数组索引和活跃状态判断不严谨，修正后保证所有在线客户端都能收到广播。具体问题在于broadcastMessage函数中的索引计算错误，修正代码如下：
     
-    \begin{verbatim}
+    \begin{lstlisting}
 // 修正前的问题代码（索引错误）
 broadcastMessage(broadcastMsg, client->id);  // 错误：使用ID而非数组索引
 
 // 修正后的代码
 broadcastMessage(broadcastMsg, client - clients);  // 正确：计算数组索引
-    \end{verbatim}
+    \end{lstlisting}
     
     \item \textbf{客户端异常断开处理：}部分客户端异常退出后，服务器端未能及时释放资源。通过完善异常处理流程，确保断开连接时正确清理套接字和状态。在handleClient函数中添加了完善的清理机制：
     
-    \begin{verbatim}
+    \begin{lstlisting}
 // 处理客户端消息循环
 while (1) {
     bytesReceived = recv(client->socket, buffer, BUFFER_SIZE - 1, 0);
@@ -156,21 +109,21 @@ while (1) {
 // 确保在函数结束时清理客户端
 removeClient(client - clients);
 return 0;
-    \end{verbatim}
+    \end{lstlisting}
     
     \item \textbf{TCP连接建立超时：}初期测试中发现客户端连接服务器时偶尔会超时失败。分析原因是服务器端监听队列不足，通过调整listen函数的backlog参数解决：
     
-    \begin{verbatim}
+    \begin{lstlisting}
 // 修正前
 if (listen(serverSocket, 5) == SOCKET_ERROR) // 队列太小
 
 // 修正后  
 if (listen(serverSocket, SOMAXCONN) == SOCKET_ERROR) // 使用系统最大值
-    \end{verbatim}
+    \end{lstlisting}
     
     \item \textbf{用户名输入处理：}在接收用户名时遇到换行符处理问题，导致用户名显示异常。通过完善字符串处理逻辑解决：
     
-    \begin{verbatim}
+    \begin{lstlisting}
 // 接收用户名后的清理处理
 if (bytesReceived > 0) {
     buffer[bytesReceived] = '\0';
@@ -184,7 +137,7 @@ if (bytesReceived > 0) {
         strcpy(client->username, buffer);
     }
 }
-    \end{verbatim}
+    \end{lstlisting}
     
     \item \textbf{网络抓包分析：}Wireshark抓包时，过滤条件设置不当导致无法准确捕获目标流量。通过调整过滤表达式（如tcp.port == 8889），成功定位三次握手和数据传输过程。实际使用的过滤条件包括：
     \begin{itemize}

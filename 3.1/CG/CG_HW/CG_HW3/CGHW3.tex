@@ -1,50 +1,28 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{xcolor}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames]{xcolor}
-\usepackage{amsmath}
+\sysucseset{
+  college = {计算机学院},
+  projname = {计算机图形学},
+  title = {Phong shading与VBO绘制三维物体及其性能分析},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {陶钧},
+  startdate = {2025年12月10日},
+  enddate = {2025年12月20日},
+  labroom = {B402}
+}
+
 \usepackage{multimedia}  % 添加多媒体支持
 \usepackage{qrcode}      % 添加二维码支持(可选)
 \usepackage[most]{tcolorbox}  % 添加彩色框支持
 %\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{计算机图形学|作业三}
-\newcommand{\reporttitle}{Phong shading与VBO绘制三维物体及其性能分析}
-\newcommand{\stuno}{23336179}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{陶钧}
-\newcommand{\startdate}{2025年12月10日}
-\newcommand{\labenddate}{2025年12月20日}
-\newcommand{\labroom}{B402}
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
 
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu \authorname} % 右侧页眉显示作者姓名
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % 设置文档背景颜色
 \definecolor{mybgcolor}{RGB}{0, 0, 0} % 定义背景颜色
@@ -68,43 +46,13 @@
 
 \begin{document}
 
+\makecover
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    
 
-    \includegraphics[width=10cm]{img/SYSULogo.png}
-
-    \vspace{1em}
-    %{\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    
-
-    
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-\newpage
 
 % 实验报告正文开始
 
@@ -146,7 +94,7 @@
     \item \textbf{定义全局函数变量}：定义与 OpenGL 函数同名的函数指针变量。
     \item \textbf{使用 \texttt{glfwGetProcAddress} 运行时加载}：在 \texttt{glfwMakeContextCurrent(window)} 之后，通过 GLFW 的 API 获取函数的真实物理地址。
 \end{enumerate}
-\vspace{1em}
+
 \subsubsection{解决方案代码（部分）}
 \begin{lstlisting}[language=C++,caption={main.cpp 关键代码}]
 #include <GLFW/glfw3.h>

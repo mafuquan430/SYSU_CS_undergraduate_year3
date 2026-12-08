@@ -1,36 +1,31 @@
+\documentclass{sysucseexp}
+
+\sysucseset{
+  college = {计算机学院},
+  projname = {计算机网络实验},
+  title = {跨交换机实现VLAN},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {谢逸},
+  startdate = {2025年11月10日},
+  enddate = {2025年11月23日},
+  labroom = {实验D402}
+}
+
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
 % ...existing code...
-\documentclass[a4paper]{article}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{listings}
 % \usepackage{listings-rust}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames,table,xcdraw]{xcolor}
 \usepackage{adjustbox}
 \usepackage{subcaption}
-\usepackage{float}
-\usepackage{amsmath}
-\usepackage{amssymb}
 \usepackage[many]{tcolorbox}
 % \newfontfamily{\enfont}{Arial}  % 定义英文字体
-\usepackage{enumitem}
 \usepackage{xeCJK}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{inconsolata} % 使用更美观的等宽字体 Inconsolata
-\usepackage{multirow} % 用于表格中的多行合并
 \usepackage{tikz} % 添加 TikZ 宏包用于绘制流程图
 \usetikzlibrary{positioning} % 添加定位库以支持 'of' 语法
 
@@ -63,7 +58,6 @@
     leftmargin=*
 }
 
-
 % 定义可分页的引用环境
 \newtcolorbox[auto counter]{myquote}[1][]{
     % breakable,                     % 允许跨页分断
@@ -83,36 +77,16 @@
 }
 
 %\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{计算机网络实验|实验六}
-\newcommand{\reporttitle}{跨交换机实现VLAN}
-\newcommand{\groupno}{第一组}
-\newcommand{\authorname}{欧阳易芃、马福泉、刘昊、彭怡萱}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{谢逸}
-\newcommand{\startdate}{2025年11月10日}
-\newcommand{\labenddate}{2025年11月23日}
-\newcommand{\labroom}{实验D402}
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
 
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu \authorname} % 右侧页眉显示作者姓名
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % 设置文档背景颜色
 \definecolor{mybgcolor}{RGB}{0, 0, 0} % 定义背景颜色
 \definecolor{NavyBlue}{RGB}{0,0,128} % 添加颜色定义
-
-
 
 % 全局设置lstlisting的样式
 \lstset{
@@ -146,41 +120,15 @@
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
 
 % 封面
-\begin{titlepage}
-    \centering
-    
-    \includegraphics[width=10cm]{img/SYSULogo.png}
 
-    \vspace{1em}
-    %{\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{小组编号}:\underline{\makebox[15em][c]{\kaishu \groupno}}\\[1em]
-    \makebox[5em][s]{组员姓名}:\underline{\makebox[15em][c]{\kaishu 欧阳易芃、马福泉}}\\[0.5em]
-    \makebox[5em][s]{} \underline{\makebox[15em][c]{\kaishu 刘昊、彭怡萱}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-\newpage
 
 \section{实验目的}
 \begin{itemize}
@@ -257,9 +205,7 @@ netsh interface ipv4 show interfaces （查看网络接口 IPv4 配置信息）
         \subcaption{PC1配置}
         \label{fig:pc1-config}
     \end{minipage}
-    
-    \vspace{0.5em}
-    
+
     % 第二张图片
     \begin{minipage}[t]{0.8\textwidth}
         \centering
@@ -275,9 +221,7 @@ netsh interface ipv4 show interfaces （查看网络接口 IPv4 配置信息）
         \subcaption{PC2配置}
         \label{fig:pc2-config}
     \end{minipage}
-    
-    \vspace{0.5em}
-    
+
     % 第三张图片
     \begin{minipage}[t]{0.8\textwidth}
         \centering
@@ -311,7 +255,7 @@ netsh interface ipv4 show interfaces （查看网络接口 IPv4 配置信息）
     }
     \caption{实验拓扑图}
 \end{figure}
-\vspace{1em}
+
 使用 \texttt{ping} 命令测试三台主机之间的连通性。
 \begin{figure}[H]
     \centering
@@ -399,7 +343,6 @@ quit
 \subsubsection{原因分析}
 PC1所在端口被划分到VLAN 10，而PC2和PC3仍在默认VLAN 1中，不同VLAN间无法直接通信。
 
-\vspace{2em}
 \subsection{步骤3：在交换机A上创建VLAN 20并划分端口}
 \subsubsection{操作内容}
 \begin{lstlisting}[language=bash]
@@ -626,7 +569,6 @@ PC2与PC3可通信，PC1与PC3不可通信。
 \subsubsection{原因分析}
 两台交换机之间的Trunk链路已建立，允许所有VLAN通过。PC2和PC3同属VLAN 20，可跨交换机通信；PC1在VLAN 10，与VLAN 20隔离。
 
-\newpage
 \section{拓展实验}
 \subsection{实验内容与拓扑结构}
 实验网络采用分层设计，分为弱电箱区域和客厅区域两个主要部分：
@@ -770,9 +712,7 @@ S2 & 客厅 & 边界路由器 & 172.16.27.202 & - & - \\
         }
         \subcaption{L1配置}
     \end{minipage}
-    
-    \vspace{0.5em}
-    
+
     % 第二张图片
     \begin{minipage}[t]{0.8\textwidth}
         \centering
@@ -788,9 +728,7 @@ S2 & 客厅 & 边界路由器 & 172.16.27.202 & - & - \\
         \subcaption{L2配置}
         \label{fig:pc2-config}
     \end{minipage}
-    
-    \vspace{0.5em}
-    
+
     % 第三张图片
     \begin{minipage}[t]{0.8\textwidth}
         \centering
@@ -916,9 +854,7 @@ interface Vlanif 30
             \includegraphics{img/set_s2.png}
         }
     \end{minipage}
-    
-    \vspace{0.5em}
-    
+
     \begin{minipage}[t]{0.8\textwidth}
         \centering
         \adjustbox{
@@ -971,9 +907,7 @@ port trunk allow-pass vlan 10 20 30
             \includegraphics{img/set_acl.png}
         }
     \end{minipage}
-    
-    \vspace{0.5em}
-    
+
     \begin{minipage}[t]{0.8\textwidth}
         \centering
         \adjustbox{
@@ -1026,7 +960,6 @@ port trunk allow-pass vlan 10 20 30
     \end{figure}
     由于PC1和PC2在VLAN10，PC3在VLAN20，PC1与PC2可以互通，PC2与PC3有ACL隔离，不可以互通。
 
-\vspace{1em}
 \noindent \textbf{2.测试机顶盒L3与IPTV源L2的连通性：}
 \begin{figure}[H]
     \centering
@@ -1110,11 +1043,11 @@ PC1 & L2 & 不通 & 不通 & 符合预期 & ping 192.168.30.100 & IPTV隔离生�
 \end{tabular}
 \end{table}
 
-\vspace{2em}
 \section{总结与体会}
 通过本次VLAN实验，我们深入理解了虚拟局域网的概念及其在网络隔离和管理中的重要作用。实验过程中，我们成功配置了多个VLAN，实现了不同业务之间的隔离，确保了网络的安全性和性能。
 
 在基础实验中，我们通过划分VLAN，验证了不同VLAN间的通信隔离效果，理解了Trunk链路的配置及其在多VLAN环境中的作用。拓展实验进一步加深了我们对VLAN应用的理解，通过实际配置和测试，掌握了如何利用VLAN实现复杂的网络需求，如业务隔离和跨VLAN路由。
 
 此外，实验过程中遇到的各种问题，如ACL配置、端口模式设置等，也锻炼了我们的实际操作能力和问题解决能力。通过查阅资料和反复调试，我们成功解决了问题。
+
 \end{document}

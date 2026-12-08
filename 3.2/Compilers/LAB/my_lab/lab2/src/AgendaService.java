@@ -17,7 +17,7 @@ import java.util.Scanner;
  * - 命令模式：Command 接口封装命令处理
  * - 工厂模式：CommandFactory 创建命令对象</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03
  */

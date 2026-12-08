@@ -1,46 +1,25 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames]{xcolor}
+\sysucseset{
+  college = {计算机学院},
+  projname = {数据库系统原理实验},
+  title = {数据库安全性控制实验},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {赖韩江},
+  startdate = {2025年12月11日},
+  enddate = {2025年12月18日},
+  labroom = {B202}
+}
 
 %\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{数据库系统原理实验|实验十一}
-\newcommand{\reporttitle}{数据库安全性控制实验}
-\newcommand{\stuno}{23336179}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{赖韩江}
-\newcommand{\startdate}{2025年12月11日}
-\newcommand{\labenddate}{2025年12月18日}
-\newcommand{\labroom}{B202}
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
 
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu \authorname} % 右侧页眉显示作者姓名
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % 设置文档背景颜色
 \definecolor{mybgcolor}{RGB}{0, 0, 0} % 定义背景颜色
@@ -68,42 +47,13 @@
 
 \begin{document}
 
+\makecover
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    \includegraphics[width=10cm]{img/SYSULogo.png}
 
-    \vspace{1em}
-    %{\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    
-
-    
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-\newpage
-
 
 \section{实验概述}
 
@@ -269,7 +219,7 @@ SELECT TOP 1 * FROM book;
 
 -- INSERT权限
 INSERT INTO book (book_id,book_isbn, book_name, book_author,book_price,book_publisher,interviews_times) 
-VALUES ('t0001','978-7-121-22013-5', '权限测试图书',  '马福泉',99.99, '中山大学出版社',666);
+VALUES ('t0001','978-7-121-22013-5', '权限测试图书',  '（已隐去）',99.99, '中山大学出版社',666);
 
 -- UPDATE权限
 UPDATE book 
@@ -332,7 +282,7 @@ WHERE USER_NAME(grantee_principal_id) = 'mafuquan2024'
 SELECT TOP 3 * FROM book;
 
 INSERT INTO book (book_id,book_isbn, book_name, book_author,book_price,book_publisher,interviews_times) 
-VALUES ('b6668','978-7-121-22013-5', '权限测试图书2',  '马福泉',99.99, '中山大学出版社',667);
+VALUES ('b6668','978-7-121-22013-5', '权限测试图书2',  '（已隐去）',99.99, '中山大学出版社',667);
 
 BEGIN TRY
     UPDATE book 
@@ -581,4 +531,5 @@ TrustServerCertificate=True
     \item 熟悉了数据库对象（如表、视图）的权限分配与回收操作；
     \item 熟悉了常见权限错误的排查与验证流程。
 \end{itemize}
+
 \end{document}

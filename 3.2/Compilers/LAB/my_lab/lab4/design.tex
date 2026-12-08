@@ -1,43 +1,24 @@
-\documentclass[a4paper]{article}
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{xcolor}
-\usepackage{indentfirst}
-\setlength{\parindent}{2em}
-\usepackage{zhnumber}
-\usepackage[dvipsnames]{xcolor}
-\usepackage{amsmath}
+\documentclass{sysucseexp}
+
+\sysucseset{
+  college = {计算机学院},
+  projname = {基于表达式的计算器 ExprEval},
+  title = {实验4-设计文档},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {李文军},
+  startdate = {2026年4月},
+  enddate = {2026年5月},
+  labroom = {B203}
+}
+
 \usepackage{tikz}
 \usetikzlibrary{shapes,arrows,positioning}
 
 % ===== 个人信息与实验信息配置 =====
-\newcommand{\projname}{基于表达式的计算器 ExprEval}
-\newcommand{\reporttitle}{实验4-设计文档}
-\newcommand{\stuno}{23336179}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{李文军}
-\newcommand{\startdate}{2026年4月}
-\newcommand{\labenddate}{2026年5月}
-\newcommand{\labroom}{B203}
 
 % ===== 页眉页脚设置 =====
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\kaishu \projname}
-\fancyhead[C]{\kaishu \reporttitle}
-\fancyhead[R]{\kaishu \authorname}
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % ===== 代码高亮配置 (适应 Java) =====
 \definecolor{NavyBlue}{RGB}{0,0,128}
@@ -66,38 +47,15 @@
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % ==================== 封面 ====================
-\begin{titlepage}
-    \centering
-    
-    \includegraphics[width=10cm]{img/SYSULogo.png}
 
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    {\fontsize{36pt}{40pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace{2em}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{指导教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % ==================== 目录 ====================
-\tableofcontents
-\newpage
 
 % ==================== 正文 ====================
 
@@ -774,7 +732,7 @@ private void 处理右括号() throws ExpressionException {
     外层条件 $3>2 → \text{true}$，选中真分支 \texttt{(5 != 5 ? 1 : 2)}；内层条件 $5\neq5 → \text{false}$，选中假分支 2。系统正确解析了嵌套三元条件的右结合结构，先归约内层 \texttt{?:} 再归约外层的 \texttt{?:}。
     
     \item \textbf{C013}：输入 \texttt{(\textasciitilde true) ? 50 : 60}，输出 \texttt{60}。\\
-    \texttt{\textasciitilde true} 是按位取反操作，对布尔值 true 取反得 false（\$0\text{x}01 \to 0\text{x}FFFFFFFE \neq 0\$），三元选择假分支 60。系统输出 60，与预期一致。
+    \texttt{\textasciitilde true} 是按位取反操作，对布尔值 true 取反得 false（\texttt{0x01} $\to$ \texttt{0xFFFFFFFE} $\neq$ 0），三元选择假分支 60。系统输出 60，与预期一致。
     
     \item \textbf{C014}：输入 \texttt{min(max(1, 2), 3, max(4, 0))}，输出 \texttt{2}。\\
     $\texttt{max(1,2)} → 2$，$\texttt{max(4,0)} → 4$，$\min(2, 3, 4) → 2$。验证 \texttt{max/min} 的嵌套组合调用和可变参数机制。

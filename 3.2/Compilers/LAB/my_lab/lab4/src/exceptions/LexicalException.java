@@ -8,7 +8,7 @@
  *   <li>{@link IllegalSymbolException}     —— 非法的符号字符</li>
  * </ul>
  *
- * @author 马福泉
+ * @author （已隐去）
  * @date 2026年5月10日
  * @version 1.0
  */

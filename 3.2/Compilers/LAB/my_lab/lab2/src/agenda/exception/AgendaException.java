@@ -11,7 +11,7 @@ package agenda.exception;
  * - 表示层捕获异常并格式化输出友好错误信息
  * - 完美分离正常逻辑与异常处理代码</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03
  */

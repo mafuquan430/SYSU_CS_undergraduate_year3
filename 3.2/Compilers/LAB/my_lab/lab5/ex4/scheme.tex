@@ -1,43 +1,24 @@
-\documentclass[a4paper]{article}
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{xcolor}
-\usepackage{indentfirst}
-\setlength{\parindent}{2em}
-\usepackage{zhnumber}
-\usepackage[dvipsnames]{xcolor}
-\usepackage{amsmath}
+\documentclass{sysucseexp}
+
+\sysucseset{
+  college = {计算机学院},
+  projname = {ROSE——编译原理逆向工程工具},
+  title = {实验四-设计文档},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {李文军},
+  startdate = {2026年6月},
+  enddate = {2026年6月},
+  labroom = {B203}
+}
+
 \usepackage{tikz}
 \usetikzlibrary{shapes,arrows,positioning}
 
 % ===== 个人信息与实验信息配置 =====
-\newcommand{\projname}{ROSE——编译原理逆向工程工具}
-\newcommand{\reporttitle}{实验四-设计文档}
-\newcommand{\stuno}{23336179}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{李文军}
-\newcommand{\startdate}{2026年6月}
-\newcommand{\labenddate}{2026年6月}
-\newcommand{\labroom}{B203}
 
 % ===== 页眉页脚设置 =====
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\kaishu \projname}
-\fancyhead[C]{\kaishu \reporttitle}
-\fancyhead[R]{\kaishu \authorname}
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % ===== 代码高亮配置 =====
 \definecolor{NavyBlue}{RGB}{0,0,128}
@@ -66,38 +47,15 @@
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % ==================== 封面 ====================
-\begin{titlepage}
-    \centering
-    
-    \includegraphics[width=10cm]{img/SYSULogo.png}
 
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    {\fontsize{36pt}{40pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace{2em}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{指导教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % ==================== 目录 ====================
-\tableofcontents
-\newpage
 
 % ==================== 正文 ====================
 
@@ -120,11 +78,11 @@
 
 Oberon-0 的 EBNF 文法在表达式层级隐含左递归，例如：
 
-\begin{verbatim}
+\begin{lstlisting}
 Expression       = SimpleExpression [Relation SimpleExpression] .
 SimpleExpression = ["+"|"-"] Term {AddOperator Term} .
 Term             = Factor {MulOperator Factor} .
-\end{verbatim}
+\end{lstlisting}
 
 原始文法中 \texttt{SimpleExpression} 和 \texttt{Term} 的迭代结构（花括号闭包）通过 EBNF
 运算符 \texttt{\{\ \}} 隐式表达了左递归。在手工递归下降代码中，这些闭包直接转换为 \texttt{while}
@@ -147,7 +105,7 @@ Term             = Factor {MulOperator Factor} .
 以下以带语义动作的翻译模式展示核心解析逻辑（用 Java 风格注释标注语义动作位置）：
 
 {\small
-\begin{verbatim}
+\begin{lstlisting}
 /* Module */
 parseModule():
     match(MODULE); match(IDENT); match(SEMI);
@@ -227,7 +185,7 @@ parseTerm():
     while check(STAR) | check(DIV) | check(MOD) | check(AND):  // {MulOperator Factor}
         op = match(); result = result + op + parseFactor();
     return result;
-\end{verbatim}
+\end{lstlisting}
 }
 
 \subsection{继承属性与综合属性的传递}
@@ -464,7 +422,7 @@ OberonScanner.java、Token.java 及 5 个异常类）均通过 javac 编译，�
         \caption{PrintAll 流程图 (下半部分)}
         \label{fig:flow-printall2}
     \end{minipage}
-    \vspace{0.2cm}
+
     \caption{PrintAll 过程的完整递归下降流程图展示}
     \label{fig:flow-printall}
 \end{figure}
@@ -498,6 +456,5 @@ OberonScanner.java、Token.java 及 5 个异常类）均通过 javac 编译，�
 工业场景需配合恐慌模式（Panic-mode）的同步集合恢复机制，才能实现多错误报告。
 
 \end{itemize}
-
 
 \end{document}

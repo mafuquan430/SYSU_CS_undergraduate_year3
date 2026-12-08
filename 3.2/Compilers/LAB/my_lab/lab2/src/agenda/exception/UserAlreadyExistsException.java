@@ -6,7 +6,7 @@ package agenda.exception;
  * <p>当尝试注册一个已存在的用户名时抛出此异常。
  * 该异常由业务逻辑层在用户名唯一性校验失败时抛出。</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03-01
  */

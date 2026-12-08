@@ -11,7 +11,7 @@ import java.io.Serializable;
  * <p>本类实现了 {@link Serializable} 接口，支持序列化操作，
  * 便于未来扩展数据持久化功能。</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03
  */

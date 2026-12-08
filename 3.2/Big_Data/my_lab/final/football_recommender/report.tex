@@ -1,54 +1,30 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{xcolor}
-\usepackage{indentfirst}
-\setlength{\parindent}{2em}
-\usepackage{zhnumber}
-\usepackage[dvipsnames]{xcolor}
-\usepackage{amsmath}
+\sysucseset{
+  college = {计算机学院},
+  projname = {大数据原理与技术},
+  title = {基于需求感知的智能球探推荐系统},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {王昌栋},
+  startdate = {2026年5月},
+  enddate = {2026年6月},
+  labroom = {B201}
+}
+
 \usepackage{multimedia}
 \usepackage{qrcode}
 \usepackage[most]{tcolorbox}
-\usepackage{amssymb}
 \usepackage{algorithm}
 \usepackage{algorithmic}
 %\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{大数据原理与技术|大作业}
-\newcommand{\reporttitle}{基于需求感知的智能球探推荐系统}
-\newcommand{\authorname}{熊彦钧、马福泉、牛渲淏}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{王昌栋}
-\newcommand{\startdate}{2026年5月}
-\newcommand{\labenddate}{2026年6月}
-\newcommand{\labroom}{B201}
-
-\setlength{\headheight}{24pt} % Fix fancyhdr warning
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
 
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu \authorname} % 右侧页眉显示作者姓名
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % 设置文档背景颜色
 \definecolor{mybgcolor}{RGB}{0, 0, 0} % 定义背景颜色
@@ -77,43 +53,15 @@
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    
 
-    \includegraphics[width=10cm]{img/SYSULogo.png}
-
-    \vspace{1em}
-    %{\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    
-
-    
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-
-\newpage
 
 % ============================================================
 % 摘要
@@ -129,8 +77,6 @@
 \textbf{关键词}：推荐系统；协同过滤；基于内容的推荐；混合推荐；足球数据分析；阵容缺口感知
 
 \end{abstract}
-
-\newpage    
 
 % ============================================================
 % 1. 项目介绍
@@ -188,7 +134,7 @@ player\_injuries          & 77,871   & 伤病记录（伤病类型、起止日�
 
 本项目的代码经过重构后，采用清晰的模块化架构组织。重构后的\texttt{src/}目录树如下：
 
-\begin{verbatim}
+\begin{lstlisting}
 football_recommender/
 |-- src/
 |   |-- __init__.py
@@ -209,7 +155,7 @@ football_recommender/
 |-- img/                           # 输出图片目录
 |-- report.pdf                     # 实验报告(本文件)
 |-- README.md                      # 项目说明
-\end{verbatim}
+\end{lstlisting}
 
 各模块的职责说明如下：
 
@@ -238,7 +184,7 @@ football_recommender/
 \midrule
 熊彦钧 & 推荐算法实现 & 俱乐部协同过滤实现、球员相似度协同过滤实现、基于内容的推荐实现、球队需求感知机制设计与实现（含需求分析API）、多维度相似度融合策略设计 & 40\% \\
 \midrule
-马福泉 & 数据预处理与特征工程 & 数据集调研与选型、数据清洗（去重/缺失值/异常值处理）、特征工程（位置分类/年龄分组/表现统计）、数据探索性分析与可视化 & 30\% \\
+（已隐去） & 数据预处理与特征工程 & 数据集调研与选型、数据清洗（去重/缺失值/异常值处理）、特征工程（位置分类/年龄分组/表现统计）、数据探索性分析与可视化 & 30\% \\
 \midrule
 牛渲淏 & 系统集成与评估 & 评估模块设计与实现（Precision/Recall/NDCG/位置需求满足度）、可视化模块开发、Web演示界面开发（Flask）、系统主程序集成、实验报告撰写 & 30\% \\
 \bottomrule
@@ -252,36 +198,36 @@ football_recommender/
 
 本系统基于Python 3.8+开发，依赖以下核心库：pandas（数据处理）、numpy（数值计算）、scikit-learn（机器学习与相似度计算）、matplotlib和seaborn（数据可视化）、flask（Web服务）。安装命令如下：
 
-\begin{verbatim}
+\begin{lstlisting}
 pip install -r src/requirements.txt
-\end{verbatim}
+\end{lstlisting}
 
 \texttt{src/requirements.txt}文件内容如下：
 
-\begin{verbatim}
+\begin{lstlisting}
 pandas>=1.5.0
 numpy>=1.23.0
 scikit-learn>=1.1.0
 matplotlib>=3.6.0
 seaborn>=0.12.0
 flask>=2.2.0
-\end{verbatim}
+\end{lstlisting}
 
 \subsubsection{运行实验}
 
 在项目根目录下执行以下命令，系统将自动完成数据加载、清洗、特征工程、模型训练、评估和推荐演示的全流程：
 
-\begin{verbatim}
+\begin{lstlisting}
 python src/main.py
-\end{verbatim}
+\end{lstlisting}
 
 该命令将依次执行五个阶段：（1）数据探索性分析，输出数据集统计信息和可视化图表；（2）训练独立推荐模型（Content-Based、Club-Based CF）；（3）训练混合推荐模型；（4）模型评估，输出各项指标；（5）推荐演示，展示针对示例俱乐部的Top-N推荐结果。
 
 \subsubsection{启动Web演示}
 
-\begin{verbatim}
+\begin{lstlisting}
 python src/demo/app.py
-\end{verbatim}
+\end{lstlisting}
 
 启动后，在浏览器中访问 \texttt{http://127.0.0.1:5000} 即可进入Web演示界面。
 

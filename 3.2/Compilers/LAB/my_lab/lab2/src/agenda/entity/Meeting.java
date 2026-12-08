@@ -12,7 +12,7 @@ import java.util.Date;
  * 
  * <p>会议必须在两个已注册用户之间举行，且同一用户在同一时间段内不能有多个会议重叠。</p>
  * 
- * @author 马福泉
+ * @author （已隐去）
  * @version 1.0
  * @since 2026-03
  */

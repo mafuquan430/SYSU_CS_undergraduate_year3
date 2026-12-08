@@ -1,43 +1,24 @@
-\documentclass[a4paper]{article}
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{xcolor}
-\usepackage{indentfirst}
-\setlength{\parindent}{2em}
-\usepackage{zhnumber}
-\usepackage[dvipsnames]{xcolor}
-\usepackage{amsmath}
+\documentclass{sysucseexp}
+
+\sysucseset{
+  college = {计算机学院},
+  projname = {ROSE——编译原理逆向工程工具},
+  title = {实验一-设计文档},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {李文军},
+  startdate = {2026年6月},
+  enddate = {2026年6月},
+  labroom = {B203}
+}
+
 \usepackage{tikz}
 \usetikzlibrary{shapes,arrows,positioning}
 
 % ===== 个人信息与实验信息配置 =====
-\newcommand{\projname}{ROSE——编译原理逆向工程工具}
-\newcommand{\reporttitle}{实验一-设计文档}
-\newcommand{\stuno}{23336179}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{李文军}
-\newcommand{\startdate}{2026年6月}
-\newcommand{\labenddate}{2026年6月}
-\newcommand{\labroom}{B203}
 
 % ===== 页眉页脚设置 =====
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\kaishu \projname}
-\fancyhead[C]{\kaishu \reporttitle}
-\fancyhead[R]{\kaishu \authorname}
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % ===== 代码高亮配置 =====
 \definecolor{NavyBlue}{RGB}{0,0,128}
@@ -66,38 +47,15 @@
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % ==================== 封面 ====================
-\begin{titlepage}
-    \centering
-    
-    \includegraphics[width=10cm]{img/SYSULogo.png}
 
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    {\fontsize{36pt}{40pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace{2em}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{指导教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{实验地点}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % ==================== 目录 ====================
-\tableofcontents
-\newpage
 
 % ==================== 正文 ====================
 
@@ -304,9 +262,9 @@ Oberon-0 的表达式系统体现了经典的 Pascal 式强类型哲学，与 Ja
 经典的\textbf{悬挂 else}（dangling-else）问题是上下文无关文法中最著名的二义性案例之一。
 在 C/Java 等使用开式（open-form）条件语句的语言中，产生式通常为：
 
-\begin{verbatim}
+\begin{lstlisting}
 IfStatement ::= "if" "(" Expression ")" Statement ["else" Statement]
-\end{verbatim}
+\end{lstlisting}
 
 当输入如 \texttt{if (a) if (b) s1 else s2} 时，\texttt{else} 可以匹配内层 \texttt{if}
 也可以匹配外层 \texttt{if}，从而产生两棵截然不同的语法树。这本质上是产生式
@@ -319,20 +277,20 @@ $S \to \alpha S \beta \mid \gamma$ 类文法的固有歧义：当允许 \texttt{
 Oberon-0 通过使 IF 语句成为\textbf{完全括号化}（fully-bracketed）的闭合结构，从语法
 层面根本性地消除了悬挂 else 问题。其 EBNF 定义为：
 
-\begin{verbatim}
+\begin{lstlisting}
 IfStatement = "IF" Expression "THEN" StatementSequence
               {"ELSIF" Expression "THEN" StatementSequence}
               ["ELSE" StatementSequence] "END".
-\end{verbatim}
+\end{lstlisting}
 
 核心机制在于终结符 \texttt{END}：每一个 IF 结构的信息范围（extent）由 \texttt{IF--END}
 词对单向界定，\texttt{ELSE} 和 \texttt{ELSIF} 均出现在这一闭合边界之内，其归属由嵌套
 层级唯一确定，无任何歧义余地。同理，\texttt{WHILE} 语句也强制以 \texttt{DO--END}
 闭合：
 
-\begin{verbatim}
+\begin{lstlisting}
 WhileStatement = "WHILE" Expression "DO" StatementSequence "END".
-\end{verbatim}
+\end{lstlisting}
 
 从形式语言理论角度看，这种设计与 Lisp 中显式括号界定作用域的原理异曲同工——通过为每种
 复合语句增加不可省略的右括号标记（\texttt{END}），使得任意有效程序的短语结构语法树
